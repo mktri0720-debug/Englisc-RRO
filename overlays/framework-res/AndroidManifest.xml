@@ -3,7 +3,7 @@
     package="com.englisc.overlay.framework_res">
     <overlay
         android:targetPackage="android"
-        android:isStatic="false"
+        android:isStatic="true"
         android:priority="100" />
     <application android:hasCode="false" />
 </manifest>

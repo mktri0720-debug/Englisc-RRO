@@ -3,7 +3,7 @@
     package="com.englisc.overlay.systemui">
     <overlay
         android:targetPackage="com.android.systemui"
-        android:isStatic="false"
+        android:isStatic="true"
         android:priority="100" />
     <application android:hasCode="false" />
 </manifest>

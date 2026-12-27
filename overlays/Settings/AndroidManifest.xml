@@ -3,7 +3,7 @@
     package="com.englisc.overlay.settings">
     <overlay
         android:targetPackage="com.android.settings"
-        android:isStatic="false"
+        android:isStatic="true"
         android:priority="100" />
     <application android:hasCode="false" />
 </manifest>

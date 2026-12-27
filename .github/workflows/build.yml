@@ -24,7 +24,7 @@ jobs:
           for name in framework-res SystemUI Settings; do
             echo "Building $name..."
             $BUILD_TOOLS/aapt2 compile --dir overlays/$name/res -o compiled_$name.zip
-            $BUILD_TOOLS/aapt2 link -o unsigned_$name.apk               -I $PLATFORM/android.jar               --manifest overlays/$name/AndroidManifest.xml               compiled_$name.zip
+            $BUILD_TOOLS/aapt2 link -o unsigned_$name.apk               -I $PLATFORM/android.jar               --min-sdk-version 29 --target-sdk-version 34 --manifest overlays/$name/AndroidManifest.xml               compiled_$name.zip
             $BUILD_TOOLS/zipalign -p 4 unsigned_$name.apk aligned_$name.apk
             $BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out out/system/product/overlay/Englisc_${name}.apk aligned_$name.apk
           done
