@@ -1,0 +1,6 @@
+id=englisc_android_rro
+name=Englisc (Voraante Cingdom) Android UI
+version=v1.0
+versionCode=1
+author=Englisc Project
+description=Replaces English (UK) system UI strings (framework-res, SystemUI, Settings) with West Saxon Englisc via RRO overlays.
