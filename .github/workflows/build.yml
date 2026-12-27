@@ -9,12 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Locate Android Build Tools
+      - name: Locate Stable Android Build Tools
         run: |
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
-          PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -n 1)
-          echo "BUILD_TOOLS=$BUILD_TOOLS" >> $GITHUB_ENV
-          echo "PLATFORM=$PLATFORM" >> $GITHUB_ENV
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/34.* $ANDROID_HOME/build-tools/35.* 2>/dev/null | sort -V | tail -n 1)
+          PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-34 $ANDROID_HOME/platforms/android-35 2>/dev/null | sort -V | tail -n 1)
+          echo "BUILD_TOOLS=$BUILD_TOOLS" | tee -a $GITHUB_ENV
+          echo "PLATFORM=$PLATFORM" | tee -a $GITHUB_ENV
       - name: Generate debug keystore
         run: |
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Englisc,O=Android,C=GB"
@@ -25,10 +25,12 @@ jobs:
             echo "Building $name..."
             mkdir -p flat_$name
             $BUILD_TOOLS/aapt2 compile --dir overlays/$name/res -o flat_$name/
+            ls -lh flat_$name/
             $BUILD_TOOLS/aapt2 link -o unsigned_$name.apk \
               -I $PLATFORM/android.jar \
               --min-sdk-version 29 \
               --target-sdk-version 34 \
+              --keep-raw-values \
               --manifest overlays/$name/AndroidManifest.xml \
               flat_$name/*.flat
             $BUILD_TOOLS/zipalign -p 4 unsigned_$name.apk aligned_$name.apk
@@ -36,6 +38,7 @@ jobs:
             rm -f out/system/product/overlay/Englisc_${name}.apk.idsig
           done
           ls -lh out/system/product/overlay/
+          unzip -l out/system/product/overlay/Englisc_Settings.apk
       - name: Package KernelSU / Magisk Module
         run: |
           cp module/module.prop out/
